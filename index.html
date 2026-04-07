@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redimensionar Imagen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <h1>Redimensionar Imagen</h1>
+      <p class="lead">Sube una imagen, ajusta ancho/alto y descarga la versión redimensionada (procesamiento local).</p>
+    </header>
+
+    <section class="panel">
+      <div id="file-area" class="file-input-wrapper">
+        <div class="input-content">
+          <label class="label">Arrastra o selecciona una imagen</label>
+          <span class="helper-text">Soporta JPG y PNG. Selección desde carpeta funciona al primer clic.</span>
+        </div>
+        <input id="file-input" type="file" accept="image/png, image/jpeg">
+        <button id="btn-select" class="btn btn-secondary">Seleccionar</button>
+      </div>
+
+      <div id="preview-area" class="preview-area">
+        <div class="preview-placeholder">
+          <span class="placeholder-icon">🖼️</span>
+          <div class="placeholder-text">Vista previa</div>
+        </div>
+        <img id="preview-img" alt="Preview" style="display:none; width:100%; height:100%; object-fit:contain;" />
+      </div>
+
+      <div class="form-group controls">
+        <label class="label">Dimensiones (px)</label>
+        <div class="dimensions-row">
+          <input id="width-input" type="number" min="1" placeholder="Ancho" />
+          <input id="height-input" type="number" min="1" placeholder="Alto" />
+          <label class="keep-ratio"><input id="keep-ratio" type="checkbox" checked /> Mantener proporción</label>
+        </div>
+        <p class="helper-text">Si mantienes la proporción, cambiar ancho ajustará el alto automáticamente.</p>
+      </div>
+
+      <div class="btn-group">
+        <a id="download-link" class="btn btn-primary" role="button'" download="resized.png">Descargar</a>
+        <button id="btn-clear" class="btn btn-secondary">Limpiar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
